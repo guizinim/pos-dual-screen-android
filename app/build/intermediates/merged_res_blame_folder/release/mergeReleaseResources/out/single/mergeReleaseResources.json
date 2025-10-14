@@ -1,5 +1,13 @@
 [
     {
+        "merged": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-release-31:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-main-32:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-release-31:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-main-32:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
         "merged": "com.example.pospdv.app-release-31:/layout_presentation_main.xml.flat",
         "source": "com.example.pospdv.app-main-32:/layout/presentation_main.xml"
     },
@@ -8,15 +16,15 @@
         "source": "com.example.pospdv.app-main-32:/layout/activity_main.xml"
     },
     {
-        "merged": "com.example.pospdv.app-release-31:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.example.pospdv.app-main-32:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-release-31:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-main-32:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.example.pospdv.app-release-31:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.example.pospdv.app-main-32:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-release-31:\\layout_presentation_main.xml.flat",
+        "source": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-main-32:\\layout\\presentation_main.xml"
     },
     {
-        "merged": "com.example.pospdv.app-release-31:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.example.pospdv.app-main-32:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-release-31:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\Guilherme\\.gradle\\daemon\\9.1.0\\com.example.pospdv.app-main-32:\\mipmap-anydpi-v26\\ic_launcher.xml"
     }
 ]

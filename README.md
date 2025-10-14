@@ -1,12 +1,12 @@
 # POS PDV - Point of Sale System with Dual Screen Support
 
-A POS application with dual independent screen functionality for attendant-customer interactions. Implements Android Presentation API for synchronized multi-display operation.
+A POS application with dual independent screen functionality for attendant-customer interactions. Implements Android Presentation API for synchronized multi-display operation with automatic secondary-screen handling.
 
 ## Overview
 
 This application implements a POS system where:
-- **Attendant Screen** (primary): Order management interface
-- **Customer Screen** (secondary): Menu display for customer selections
+- **Attendant Screen** (primary): Order management interface (always visible)
+- **Customer Screen** (secondary): Starts with a "Show menu" button; after tapping, displays the menu for selections
 
 The system maintains state synchronization between both screens with attendant control over order modifications.
 
@@ -32,7 +32,7 @@ Customer Screen → Selection → MainActivity → State Update → Customer Scr
 
 ## Key Features
 
-- **Dual Screen Management**: Automatic discovery and utilization of secondary displays
+- **Dual Screen Management**: Automatic discovery and utilization of secondary displays (opens/closes Presentation on connect/disconnect)
 - **Real-time Synchronization**: Bidirectional communication between screens
 - **Order Management**: CRUD operations for order items
 - **State Consistency**: Centralized state management
@@ -51,17 +51,22 @@ private fun multiInit(context: Context) {
             val metrics = DisplayMetrics()
             display.getMetrics(metrics)
             if (display.displayId != 0) {
+                mPresentation?.dismiss()
                 mPresentation = ViceScreenPresentation(this, context, display)
                 mPresentation?.show()
                 binding.txtStatus.text = "Status: showing on screen ${display.displayId}"
-                break
+                return
             }
         }
+        mPresentation?.dismiss()
+        mPresentation = null
+        binding.txtStatus.text = "Status: no secondary display detected"
     } catch (e: Exception) {
         binding.txtStatus.text = "Error: ${e.message}"
         e.printStackTrace()
     }
 }
+
 ```
 
 ### Customer Interaction Handling
@@ -132,16 +137,17 @@ app/
 
 3. **Launch Application**:
    - Install APK on target device
-   - Tap "Show on secondary screen" to activate dual-screen mode
+   - Dual-screen mode starts automatically when a secondary display is connected
+   - On the customer (secondary) screen, tap "Show menu" to reveal the menu
 
 ## Configuration
 
 ### Menu Items Customization
-Modify menu items in `ViceScreenPresentation.kt`:
+Modify menu items in `ViceScreenPresentation.kt`: 
 ```kotlin
 private fun initMenuHandlers() {
     viewBinding.btnBurger.setOnClickListener { onClientClick("Burger") }
-    viewBinding.btnFries.setOnClickListener { onClientClick("French Fries") }
+    viewBinding.btnFries.setOnClickListener { onClientClick("French fries") }
     viewBinding.btnSoda.setOnClickListener { onClientClick("Soda") }
 }
 ```

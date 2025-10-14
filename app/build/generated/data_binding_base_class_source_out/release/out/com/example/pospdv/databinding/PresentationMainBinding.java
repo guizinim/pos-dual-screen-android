@@ -28,6 +28,9 @@ public final class PresentationMainBinding implements ViewBinding {
   public final Button btnFries;
 
   @NonNull
+  public final Button btnShowMenu;
+
+  @NonNull
   public final Button btnSoda;
 
   @NonNull
@@ -49,12 +52,14 @@ public final class PresentationMainBinding implements ViewBinding {
   public final TextView txtTitle;
 
   private PresentationMainBinding(@NonNull ConstraintLayout rootView, @NonNull Button btnBurger,
-      @NonNull Button btnFries, @NonNull Button btnSoda, @NonNull LinearLayout menuContainer,
-      @NonNull TextView txtCounters, @NonNull TextView txtCountersTitle,
-      @NonNull TextView txtMenuTitle, @NonNull TextView txtMessage, @NonNull TextView txtTitle) {
+      @NonNull Button btnFries, @NonNull Button btnShowMenu, @NonNull Button btnSoda,
+      @NonNull LinearLayout menuContainer, @NonNull TextView txtCounters,
+      @NonNull TextView txtCountersTitle, @NonNull TextView txtMenuTitle,
+      @NonNull TextView txtMessage, @NonNull TextView txtTitle) {
     this.rootView = rootView;
     this.btnBurger = btnBurger;
     this.btnFries = btnFries;
+    this.btnShowMenu = btnShowMenu;
     this.btnSoda = btnSoda;
     this.menuContainer = menuContainer;
     this.txtCounters = txtCounters;
@@ -103,6 +108,12 @@ public final class PresentationMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnShowMenu;
+      Button btnShowMenu = ViewBindings.findChildViewById(rootView, id);
+      if (btnShowMenu == null) {
+        break missingId;
+      }
+
       id = R.id.btnSoda;
       Button btnSoda = ViewBindings.findChildViewById(rootView, id);
       if (btnSoda == null) {
@@ -145,8 +156,9 @@ public final class PresentationMainBinding implements ViewBinding {
         break missingId;
       }
 
-      return new PresentationMainBinding((ConstraintLayout) rootView, btnBurger, btnFries, btnSoda,
-          menuContainer, txtCounters, txtCountersTitle, txtMenuTitle, txtMessage, txtTitle);
+      return new PresentationMainBinding((ConstraintLayout) rootView, btnBurger, btnFries,
+          btnShowMenu, btnSoda, menuContainer, txtCounters, txtCountersTitle, txtMenuTitle,
+          txtMessage, txtTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

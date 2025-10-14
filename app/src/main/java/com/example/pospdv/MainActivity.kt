@@ -20,17 +20,55 @@ class MainActivity : AppCompatActivity() {
 	private lateinit var binding: ActivityMainBinding
 	private var mPresentation: ViceScreenPresentation? = null
     private val attendantItems: MutableMap<String, Int> = mutableMapOf()
+    private lateinit var displayManager: DisplayManager
+    private val displayListener: DisplayManager.DisplayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) {
+            // Tentar abrir a presentation quando um novo display for adicionado
+            multiInit(this@MainActivity)
+        }
+
+        override fun onDisplayRemoved(displayId: Int) {
+            // Se a presentation estava no display removido, fechar
+            mPresentation?.let { pres ->
+                if (pres.display.displayId == displayId) {
+                    pres.dismiss()
+                    mPresentation = null
+                    binding.txtStatus.text = "Status: secondary screen removed"
+                }
+            }
+        }
+
+        override fun onDisplayChanged(displayId: Int) {
+            // Não é necessário tratar mudanças simples aqui no momento
+        }
+    }
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
 
-		binding.btnShow.setOnClickListener {
-			multiInit(this)
-		}
+
+		displayManager = getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+		displayManager.registerDisplayListener(displayListener, null)
+
+		// Menu sempre visível na tela principal; botão de mostrar ficou na tela secundária
+		binding.txtOrdersTitle.visibility = View.VISIBLE
+		binding.ordersContainer.visibility = View.VISIBLE
+
+		// Inicia automaticamente a segunda tela (se houver display externo)
+		multiInit(this)
 
         renderOrders()
+	}
+
+	override fun onDestroy() {
+		super.onDestroy()
+		try {
+			displayManager.unregisterDisplayListener(displayListener)
+		} catch (_: Exception) { }
+		mPresentation?.dismiss()
+		mPresentation = null
 	}
 
 	private fun multiInit(context: Context) {
@@ -41,11 +79,19 @@ class MainActivity : AppCompatActivity() {
 				val metrics = DisplayMetrics()
 				display.getMetrics(metrics)
 				if (display.displayId != 0) {
+					mPresentation?.dismiss()
 					mPresentation = ViceScreenPresentation(this, context, display)
 					mPresentation?.show()
+                    
 					binding.txtStatus.text = "Status: showing on screen ${display.displayId}"
 					break
 				}
+			}
+            
+			if (displays.none { it.displayId != 0 }) {
+				mPresentation?.dismiss()
+				mPresentation = null
+				binding.txtStatus.text = "Status: no secondary display detected"
 			}
 		} catch (e: Exception) {
 			binding.txtStatus.text = "Error: ${e.message}"

@@ -23,13 +23,17 @@ class ViceScreenPresentation(
 		super.onCreate(savedInstanceState)
 		viewBinding = PresentationMainBinding.inflate(layoutInflater)
 		setContentView(viewBinding.root)
-
-		initViewMsgShow()
-        initMenuHandlers()
+			setupMenuToggle()
+			initMenuHandlers()
 	}
 
-	private fun initViewMsgShow() {
-		viewBinding.txtMessage.text = "Presentation started successfully"
+	private fun setupMenuToggle() {
+		viewBinding.menuContainer.visibility = android.view.View.GONE
+		viewBinding.btnShowMenu.visibility = android.view.View.VISIBLE
+		viewBinding.btnShowMenu.setOnClickListener {
+			viewBinding.btnShowMenu.visibility = android.view.View.GONE
+			viewBinding.menuContainer.visibility = android.view.View.VISIBLE
+		}
 	}
 
     private fun initMenuHandlers() {
@@ -53,7 +57,6 @@ class ViceScreenPresentation(
     }
 
     fun updateFromAttendant(counts: Map<String, Int>) {
-        // Keep only known menu items; ensure non-negative
         val sanitized = mutableMapOf<String, Int>()
         listOf("Burger", "French fries", "Soda").forEach { key ->
             val v = counts[key] ?: 0
